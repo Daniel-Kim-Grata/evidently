@@ -140,6 +140,8 @@ def test_dataset_summary_metric_success(
             None,
             DatasetSummaryMetric(almost_duplicated_threshold=95),
         ),
+        (pd.DataFrame({"col": [1, 2, 1, 2, 1]}), None, DatasetSummaryMetric(almost_constant_threshold=0.49)),
+        (pd.DataFrame({"col": [1, 2, 1, 2, 1]}), None, DatasetSummaryMetric(almost_constant_threshold=1.01)),
     ),
 )
 def test_dataset_summary_metric_value_error(

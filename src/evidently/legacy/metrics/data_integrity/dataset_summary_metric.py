@@ -163,7 +163,7 @@ class DatasetSummaryMetric(Metric[DatasetSummaryMetricResult]):
         if self.almost_duplicated_threshold < 0.5 or self.almost_duplicated_threshold > 1:
             raise ValueError("Almost duplicated threshold should be in range [0.5, 1]")
 
-        if self.almost_constant_threshold < 0.5 or self.almost_duplicated_threshold > 1:
+        if self.almost_constant_threshold < 0.5 or self.almost_constant_threshold > 1:
             raise ValueError("Almost constant threshold should be in range [0.5, 1]")
 
         current = self._calculate_dataset_common_stats(data.current_data, data.column_mapping)
